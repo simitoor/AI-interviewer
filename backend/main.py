@@ -13,6 +13,8 @@ from urllib.request import Request, urlopen
 import pymupdf as fitz
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from dotenv import load_dotenv
 
@@ -24,7 +26,8 @@ except ImportError:
 
 BASE_DIR = Path(__file__).resolve().parent
 load_dotenv(BASE_DIR / ".env")
-DB_PATH = BASE_DIR / "interviews.db"
+DB_PATH = Path(os.getenv("DATABASE_PATH", str(BASE_DIR / "interviews.db")))
+FRONTEND_DIST = BASE_DIR.parent / "frontend" / "dist"
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-20b")
 BEY_API_KEY = os.getenv("BEY_API_KEY", "").strip()
@@ -42,6 +45,7 @@ app.add_middleware(
 
 
 def db():
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
     return conn
@@ -340,6 +344,9 @@ def health():
 
 @app.get("/")
 def root():
+    index_path = FRONTEND_DIST / "index.html"
+    if index_path.is_file():
+        return FileResponse(index_path)
     return {
         "service": "AI Interviewer API",
         "docs": "/docs",
@@ -634,3 +641,7 @@ def get_feedback(session_id: str):
     if not row["feedback"]:
         raise HTTPException(404, "Feedback not generated")
     return json.loads(row["feedback"])
+
+
+if FRONTEND_DIST.is_dir():
+    app.mount("/", StaticFiles(directory=FRONTEND_DIST, html=True), name="frontend")
