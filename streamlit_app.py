@@ -51,8 +51,17 @@ def inject_styles():
     st.markdown(
         """
         <style>
-        :root { font-family: Inter, ui-sans-serif, system-ui, sans-serif; color: #172033; }
-        [data-testid="stAppViewContainer"], [data-testid="stMain"] { background: #f4f6fa; }
+        :root { font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+        [data-testid="stAppViewContainer"] {
+            --text-color:#172033; --background-color:#f4f6fa;
+            --secondary-background-color:#fff; --primary-color:#7457df;
+            background:#f4f6fa !important; color:#172033 !important;
+        }
+        [data-testid="stMain"] {
+            --text-color:#172033; --background-color:#f4f6fa;
+            --secondary-background-color:#fff; --primary-color:#7457df;
+            background:#f4f6fa !important; color:#172033 !important;
+        }
         [data-testid="stHeader"] { background: transparent; }
         [data-testid="stMainBlockContainer"] { max-width: 1120px; padding-top: 2.5rem; }
         [data-testid="stSidebar"], [data-testid="stSidebar"] > div:first-child {
@@ -83,43 +92,112 @@ def inject_styles():
         h1 { margin:0 0 12px !important; color:#172033; font-size:clamp(2rem,4vw,2.7rem) !important;
             line-height:1.12 !important; letter-spacing:-1.5px !important; }
         .subtitle { color:#737d91; margin:10px 0 28px; line-height:1.6; }
-        .st-key-profile-card, .st-key-resume-card, .st-key-mode-card, .st-key-results-card {
-            max-width:760px; margin-left:auto; margin-right:auto; }
-        .st-key-profile-card [data-testid="stVerticalBlockBorderWrapper"],
-        .st-key-resume-card [data-testid="stVerticalBlockBorderWrapper"],
-        .st-key-mode-card [data-testid="stVerticalBlockBorderWrapper"],
-        .st-key-results-card [data-testid="stVerticalBlockBorderWrapper"],
-        .st-key-chat-card [data-testid="stVerticalBlockBorderWrapper"] {
-            background:#fff; border:1px solid #e8eaf0; border-radius:18px;
-            box-shadow:0 16px 45px rgba(24,35,66,.08); }
-        .st-key-text-mode-card [data-testid="stVerticalBlockBorderWrapper"],
-        .st-key-video-mode-card [data-testid="stVerticalBlockBorderWrapper"],
-        .st-key-feedback-strengths [data-testid="stVerticalBlockBorderWrapper"],
-        .st-key-feedback-improvements [data-testid="stVerticalBlockBorderWrapper"],
-        .st-key-feedback-topics [data-testid="stVerticalBlockBorderWrapper"],
-        .st-key-feedback-suggestions [data-testid="stVerticalBlockBorderWrapper"],
-        .st-key-transcript-card [data-testid="stVerticalBlockBorderWrapper"] {
-            background:#fff; border:1px solid #e7eaf0; border-radius:12px; }
+        .st-key-profile-card, .st-key-resume-card, .st-key-mode-card,
+        .st-key-results-card, .st-key-chat-card {
+            max-width:760px; margin-left:auto; margin-right:auto;
+            padding:36px 42px; background:#fff !important; color:#172033 !important;
+            border:1px solid #e8eaf0 !important; border-radius:18px !important;
+            box-shadow:0 16px 45px rgba(24,35,66,.08) !important;
+        }
+        .st-key-chat-card {
+            max-width:980px; min-height:calc(100vh - 170px); max-height:760px;
+            display:flex; flex-direction:column; padding:28px 32px;
+        }
+        .st-key-chat-card [data-testid="stElementContainer"]:has([data-testid="stChatInput"]) {
+            margin-top:auto;
+        }
+        .st-key-profile-card [data-testid="stForm"] {
+            padding:0 !important; background:transparent !important;
+            border:0 !important; color:#172033 !important;
+        }
+        .st-key-text-mode-card, .st-key-video-mode-card,
+        .st-key-feedback-strengths, .st-key-feedback-improvements,
+        .st-key-feedback-topics, .st-key-feedback-suggestions,
+        .st-key-transcript-card {
+            padding:18px 20px; background:#fff !important; color:#172033 !important;
+            border:1px solid #e7eaf0 !important; border-radius:12px !important;
+        }
+        .st-key-text-mode-card:hover, .st-key-video-mode-card:hover {
+            border-color:#cfc5ff !important; box-shadow:0 8px 24px rgba(116,87,223,.08);
+        }
+        .st-key-feedback-strengths h3, .st-key-feedback-improvements h3,
+        .st-key-feedback-topics h3, .st-key-feedback-suggestions h3 {
+            font-size:16px !important; line-height:1.35 !important; margin:0 0 12px !important;
+        }
+        .st-key-feedback-strengths h3 { color:#388c67 !important; }
+        .st-key-feedback-improvements h3 { color:#c17a32 !important; }
+        .st-key-feedback-topics h3 { color:#7457df !important; }
+        .st-key-feedback-suggestions h3 { color:#397baa !important; }
+        [data-testid="stMain"] h1, [data-testid="stMain"] h2,
+        [data-testid="stMain"] h3, [data-testid="stMain"] h4 {
+            color:#172033 !important;
+        }
+        [data-testid="stMain"] [data-testid="stMarkdownContainer"] p {
+            color:#364055;
+        }
+        [data-testid="stMain"] [data-testid="stWidgetLabel"] p,
+        [data-testid="stMain"] label p { color:#4c566a !important; }
+        [data-testid="stMain"] small, [data-testid="stMain"] .stCaption {
+            color:#737d91 !important;
+        }
+        .eyebrow { color:#7457df !important; }
+        .subtitle { color:#737d91 !important; }
         [data-testid="stTextInput"] input { height:48px; border:1px solid #dde1ea;
             border-radius:9px; color:#172033; background:#fff; }
+        [data-testid="stTextInput"] input::placeholder { color:#929aab; }
         [data-testid="stTextInput"] input:focus { border-color:#7457df;
             box-shadow:0 0 0 3px rgba(116,87,223,.1); }
         [data-testid="stFileUploaderDropzone"] { border:1.5px dashed #cfd5e2;
             border-radius:12px; background:#fbfcfe; }
         .stButton button, [data-testid="stFormSubmitButton"] button {
             min-height:46px; border-radius:9px; font-weight:700; }
-        .stButton button[kind="primary"], [data-testid="stFormSubmitButton"] button[kind="primary"] {
-            background:#7457df; border-color:#7457df; color:#fff;
+        button[data-testid="stBaseButton-primary"],
+        button[data-testid="stBaseButton-primaryFormSubmit"] {
+            background:#7457df !important; border-color:#7457df !important; color:#fff !important;
             box-shadow:0 8px 18px rgba(116,87,223,.2); }
-        .stButton button[kind="primary"]:hover,
-        [data-testid="stFormSubmitButton"] button[kind="primary"]:hover {
-            background:#6548ce; border-color:#6548ce; color:#fff; }
-        [data-testid="stChatMessage"] { border-radius:12px; }
-        [data-testid="stChatInput"] textarea { border-radius:9px; }
+        button[data-testid="stBaseButton-primary"] *,
+        button[data-testid="stBaseButton-primaryFormSubmit"] * { color:#fff !important; }
+        button[data-testid="stBaseButton-primary"]:hover,
+        button[data-testid="stBaseButton-primaryFormSubmit"]:hover {
+            background:#6548ce !important; border-color:#6548ce !important; color:#fff !important; }
+        button[data-testid="stBaseButton-secondary"] {
+            background:#fff !important; border-color:#dde1ea !important; color:#59647a !important; }
+        [data-testid="stChatMessage"] { padding:8px 12px; }
+        [data-testid="stChatMessage"] > div[aria-hidden="true"] {
+            width:34px; height:34px; border-radius:50%; background:#ede9ff !important;
+            color:#7457df !important; display:flex; align-items:center; justify-content:center;
+        }
+        [data-testid="stChatMessageContent"][aria-label*="assistant"] {
+            padding:10px 14px; border-radius:12px 12px 12px 3px; background:#f1f3f7;
+        }
+        [data-testid="stChatMessageContent"][aria-label*="user"] {
+            padding:10px 14px; border-radius:12px 12px 3px 12px; background:#7457df;
+        }
+        [data-testid="stChatMessageContent"][aria-label*="user"] * { color:#fff !important; }
+        [data-testid="stChatInput"] > div:first-child {
+            background:#fff !important; border:1px solid #e1e5ec !important;
+            border-radius:9px !important; box-shadow:none !important;
+        }
+        [data-testid="stChatInput"] textarea {
+            border-radius:9px; color:#172033 !important; background:transparent !important;
+        }
+        [data-testid="stChatInput"] textarea::placeholder { color:#929aab !important; }
+        [data-testid="stChatInputSubmitButton"] {
+            border-radius:8px !important; background:#7457df !important;
+            color:#fff !important; border:0 !important;
+        }
+        [data-testid="stChatInputSubmitButton"]:disabled {
+            background:#edf0f5 !important; color:#929aab !important;
+        }
+        .chat-brand { display:flex; align-items:center; gap:9px; white-space:nowrap; color:#172033; }
+        .status-dot { width:8px; height:8px; border-radius:50%; background:#42b883; }
         [data-testid="stAlert"] { border-radius:9px; }
         @media (max-width: 700px) {
             [data-testid="stSidebar"] { min-width:unset; width:unset; }
             [data-testid="stMainBlockContainer"] { padding:1.25rem 1rem; }
+            .st-key-profile-card, .st-key-resume-card, .st-key-mode-card,
+            .st-key-results-card, .st-key-chat-card { padding:24px 18px; }
+            .st-key-chat-card { min-height:calc(100vh - 130px); }
         }
         </style>
         """,
@@ -293,42 +371,50 @@ def render_setup():
                     st.session_state.mode = "video"
                     st.rerun()
 
-    mode = st.session_state.mode
-    agents = []
-    if mode == "video":
-        try:
-            agents = api.list_bey_agents()
-        except HTTPException as error:
-            show_api_error(error)
-        if agents:
-            st.session_state.agent_id = st.selectbox(
-                "Choose your video interviewer",
-                options=[agent["id"] for agent in agents],
-                format_func=lambda agent_id: next(
-                    agent["name"] for agent in agents if agent["id"] == agent_id
-                ),
-            )
-            st.success("End the Beyond Presence call in the player to include its transcript in your feedback.")
-        else:
-            st.warning("Configure BEY_API_KEY in Streamlit Cloud secrets to use video interviews.")
-
-    can_start = mode == "text" or bool(agents)
-    if st.button("Start interview  →", type="primary", disabled=not can_start):
-        try:
-            interview = api.start_interview(
-                api.InterviewStartRequest(
-                    session_id=st.session_state.session_id,
-                    mode=mode,
-                    agent_id=st.session_state.agent_id if mode == "video" else None,
+        mode = st.session_state.mode
+        agents = []
+        if mode == "video":
+            try:
+                agents = api.list_bey_agents()
+            except HTTPException as error:
+                show_api_error(error)
+            if agents:
+                st.session_state.agent_id = st.selectbox(
+                    "Choose your video interviewer",
+                    options=[agent["id"] for agent in agents],
+                    format_func=lambda agent_id: next(
+                        agent["name"] for agent in agents if agent["id"] == agent_id
+                    ),
                 )
-            )
-        except HTTPException as error:
-            show_api_error(error)
-            return
-        st.session_state.messages = interview["messages"]
-        st.session_state.video_url = interview.get("video_avatar_url") or ""
-        st.session_state.step = "interview"
-        st.rerun()
+                st.success(
+                    "End the Beyond Presence call in the player to include its transcript in your feedback."
+                )
+            else:
+                st.warning("Configure BEY_API_KEY in Streamlit Cloud secrets to use video interviews.")
+
+        st.divider()
+        can_start = mode == "text" or bool(agents)
+        if st.button(
+            "Start interview  →",
+            type="primary",
+            disabled=not can_start,
+            use_container_width=True,
+        ):
+            try:
+                interview = api.start_interview(
+                    api.InterviewStartRequest(
+                        session_id=st.session_state.session_id,
+                        mode=mode,
+                        agent_id=st.session_state.agent_id if mode == "video" else None,
+                    )
+                )
+            except HTTPException as error:
+                show_api_error(error)
+                return
+            st.session_state.messages = interview["messages"]
+            st.session_state.video_url = interview.get("video_avatar_url") or ""
+            st.session_state.step = "interview"
+            st.rerun()
 
 
 def finish_interview():
@@ -347,7 +433,8 @@ def finish_interview():
 def render_messages():
     for message in st.session_state.messages:
         role = "assistant" if message["role"] == "interviewer" else "user"
-        with st.chat_message(role):
+        avatar = "🟣" if role == "assistant" else "👤"
+        with st.chat_message(role, avatar=avatar):
             st.markdown(message["content"])
 
 
@@ -356,9 +443,13 @@ def render_interview():
         message["role"] == "interviewer" for message in st.session_state.messages
     )
     with st.container(border=True, key="chat-card"):
-        status_col, detail_col, end_col = st.columns([2, 5, 1.5])
+        status_col, detail_col, end_col = st.columns([2.8, 4, 3.2])
         with status_col:
-            st.markdown("**🟢 AI Interviewer**")
+            st.markdown(
+                '<div class="chat-brand"><span class="status-dot"></span>'
+                "<strong>AI Interviewer</strong></div>",
+                unsafe_allow_html=True,
+            )
         with detail_col:
             detail = (
                 f"{st.session_state.role} · Video interview"
@@ -367,7 +458,7 @@ def render_interview():
             )
             st.caption(detail)
         with end_col:
-            if st.button("End interview", key="end-interview"):
+            if st.button("End interview", key="end-interview", use_container_width=True):
                 if finish_interview():
                     st.rerun()
 
@@ -409,12 +500,14 @@ def render_results():
     second_row = st.columns(2)
     for index, (key, title, card_key) in enumerate(sections):
         values = feedback.get(key, [])
-        if values:
-            with (first_row if index < 2 else second_row)[index % 2]:
-                with st.container(border=True, key=card_key):
-                    st.subheader(title)
+        with (first_row if index < 2 else second_row)[index % 2]:
+            with st.container(border=True, key=card_key):
+                st.subheader(title)
+                if values:
                     for value in values:
                         st.markdown(f"- {value}")
+                else:
+                    st.caption("No specific feedback available.")
 
     if st.session_state.mode == "video":
         status = st.session_state.video_sync_status
