@@ -1,6 +1,9 @@
 import asyncio
+import importlib.util
 import io
 import os
+import sys
+from pathlib import Path
 
 import streamlit as st
 from fastapi import HTTPException
@@ -17,7 +20,27 @@ try:
 except StreamlitSecretNotFoundError:
     pass
 
-from backend import main as api
+def load_backend():
+    module_name = "ai_interviewer_backend"
+    if module_name in sys.modules:
+        return sys.modules[module_name]
+
+    backend_path = Path(__file__).resolve().parent / "backend" / "main.py"
+    spec = importlib.util.spec_from_file_location(module_name, backend_path)
+    if spec is None or spec.loader is None:
+        raise ImportError(f"Unable to load backend module from {backend_path}")
+
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[module_name] = module
+    try:
+        spec.loader.exec_module(module)
+    except Exception:
+        sys.modules.pop(module_name, None)
+        raise
+    return module
+
+
+api = load_backend()
 
 
 def initialize_state():
