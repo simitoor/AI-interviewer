@@ -1,7 +1,0 @@
-.git
-**/.env
-**/__pycache__
-**/*.db
-**/*.db-*
-frontend/node_modules
-frontend/dist
